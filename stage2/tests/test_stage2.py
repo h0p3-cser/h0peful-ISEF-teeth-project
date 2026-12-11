@@ -34,7 +34,7 @@ class Stage2Test(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.images = self.root / '原图'
         self.labels = self.root / '标注'
         self.images.mkdir()
