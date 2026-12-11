@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "V2 新受试者",
+  "threshold_pct": 20.0,
+  "participants": [
+    {
+      "id": "P005",
+      "bundle": "participants/P005/bundle",
+      "arch_masks": "participants/P005/arch_masks",
+      "pairings": "participants/P005/pairings.json",
+      "match_exposure": false
+    }
+  ]
+}

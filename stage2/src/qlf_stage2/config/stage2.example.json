@@ -1,0 +1,23 @@
+{
+  "version": "single-position-post-brush-reference-example-v2",
+  "reference_mode": "post_brush_fixed",
+  "profiles": {
+    "camera1": {
+      "scale": "camera1-fixed-settings",
+      "transfer": "as_recorded",
+      "r_gain": 1.0,
+      "g_gain": 1.0,
+      "r_offset": 0.0,
+      "g_offset": 0.0
+    }
+  },
+  "min_green": 8.0,
+  "clip_at": 250.0,
+  "min_reference_pixels": 5,
+  "min_valid_pixels": 20,
+  "min_position_frames": 2,
+  "min_outline_dice": 0.90,
+  "min_common_fraction": 0.75,
+  "max_rotation_deg": 20.0,
+  "threshold_candidates_pct": [0, 5, 10, 15, 20, 25, 30, 40, 50, 65, 80, 100]
+}

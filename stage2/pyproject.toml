@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qlf-stage2"
+dynamic = ["version"]
+description = "Reproducible dental QLF red-fluorescence measurement and V2 cohort analysis"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==2.3.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "opencv-python==4.13.0.92; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy==2.2.6; sys_platform != 'darwin' or platform_machine != 'arm64'",
+    "opencv-python==4.12.0.88; sys_platform != 'darwin' or platform_machine != 'arm64'",
+    "Pillow==11.3.0",
+]
+
+[project.optional-dependencies]
+sam = ["torch==2.9.0", "ultralytics==8.4.157", "torchvision==0.24.0"]
+unet = ["torch==2.9.0"]
+
+[project.scripts]
+qlf-stage2 = "qlf_stage2.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qlf_stage2"]
+namespaces = false
+
+[tool.setuptools.package-data]
+qlf_stage2 = ["config/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "qlf_stage2.__version__"}

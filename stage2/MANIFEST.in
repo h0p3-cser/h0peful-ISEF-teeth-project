@@ -1,0 +1,11 @@
+include run_stage2.py
+include LICENSE NOTICE.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CITATION.cff CHANGELOG.md
+recursive-include docs *.md
+recursive-include tests *.py
+recursive-include studies *.json
+recursive-include results *.md *.csv *.json
+prune data
+prune runs
+prune models
+prune dist
+global-exclude *.py[cod]

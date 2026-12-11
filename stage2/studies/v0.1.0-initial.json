@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Stage 2 四人初版",
+  "threshold_pct": 20.0,
+  "integrity": {
+    "file": "SHA256SUMS.txt",
+    "sha256": "27df9027853f21ba36d2ccd465d17279c630f25eb7efe0345e4603940e3299f5"
+  },
+  "expected": "expected",
+  "participants": [
+    {
+      "id": "P001",
+      "bundle": "participants/P001/bundle",
+      "arch_masks": "participants/P001/arch_masks",
+      "prompts": "participants/P001/arch_prompts.json"
+    },
+    {
+      "id": "P002",
+      "bundle": "participants/P002/bundle",
+      "arch_masks": "participants/P002/arch_masks",
+      "prompts": "participants/P002/arch_prompts.json",
+      "pairings": "participants/P002/pairings.json"
+    },
+    {
+      "id": "P003",
+      "bundle": "participants/P003/bundle",
+      "arch_masks": "participants/P003/arch_masks",
+      "prompts": "participants/P003/arch_prompts.json",
+      "pairings": "participants/P003/pairings.json"
+    },
+    {
+      "id": "P004",
+      "bundle": "participants/P004/bundle",
+      "arch_masks": "participants/P004/arch_masks",
+      "prompts": "participants/P004/arch_prompts.json",
+      "pairings": "participants/P004/pairings.json",
+      "match_exposure": true
+    }
+  ]
+}

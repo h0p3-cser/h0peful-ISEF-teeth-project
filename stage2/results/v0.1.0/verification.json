@@ -1,0 +1,192 @@
+{
+  "runtime": {
+    "stage2": "0.1.0",
+    "python": "3.11.4",
+    "system": "Windows",
+    "architecture": "AMD64",
+    "source_sha256": "307504465266a40975e06da0adad4cb72336382dd48e90a0a4367e9787179f6b",
+    "dependencies": {
+      "numpy": "2.2.6",
+      "opencv-python": "4.12.0.88",
+      "Pillow": "11.3.0"
+    }
+  },
+  "study_sha256": "21239a808060e75169dfe45f7b160cb6d2cfc259b0b450af7b8c2c45bb3a099f",
+  "integrity": {
+    "manifest_sha256": "27df9027853f21ba36d2ccd465d17279c630f25eb7efe0345e4603940e3299f5",
+    "verified_files": 1037
+  },
+  "verification": {
+    "research_results.csv": {
+      "rows": 12,
+      "byte_identical": true
+    },
+    "subjects/P001/research_results.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_1_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_1_by_view.csv": {
+      "rows": 6,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_2_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_2_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_2_roi_frames.csv": {
+      "rows": 144,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_2_roi.csv": {
+      "rows": 24,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_3_pairs.csv": {
+      "rows": 9,
+      "byte_identical": true
+    },
+    "subjects/P001/experiment_3_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P002/research_results.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_1_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_1_by_view.csv": {
+      "rows": 6,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_2_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_2_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_2_roi_frames.csv": {
+      "rows": 84,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_2_roi.csv": {
+      "rows": 14,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_3_pairs.csv": {
+      "rows": 9,
+      "byte_identical": true
+    },
+    "subjects/P002/experiment_3_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P003/research_results.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_1_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_1_by_view.csv": {
+      "rows": 6,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_2_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_2_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_2_roi_frames.csv": {
+      "rows": 186,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_2_roi.csv": {
+      "rows": 31,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_3_pairs.csv": {
+      "rows": 9,
+      "byte_identical": true
+    },
+    "subjects/P003/experiment_3_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P004/research_results.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_1_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_1_by_view.csv": {
+      "rows": 6,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_2_frames.csv": {
+      "rows": 18,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_2_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_2_roi_frames.csv": {
+      "rows": 102,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_2_roi.csv": {
+      "rows": 17,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_3_pairs.csv": {
+      "rows": 9,
+      "byte_identical": true
+    },
+    "subjects/P004/experiment_3_by_view.csv": {
+      "rows": 3,
+      "byte_identical": true
+    }
+  },
+  "release": "0.1.0",
+  "subjects": 4,
+  "views": 12,
+  "input_bundle_files": 1037,
+  "reference_tables": 37,
+  "reference_tables_byte_identical": 37,
+  "alternate_numeric_dependencies": {
+    "scope": "Apple Silicon dependency versions executed on Windows x64",
+    "runtime": {
+      "stage2": "0.1.0",
+      "python": "3.11.4",
+      "system": "Windows",
+      "architecture": "AMD64",
+      "source_sha256": "307504465266a40975e06da0adad4cb72336382dd48e90a0a4367e9787179f6b",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "opencv-python": "4.13.0.92",
+        "Pillow": "11.3.0"
+      }
+    },
+    "verified_tables": 37,
+    "byte_identical_tables": 21
+  }
+}

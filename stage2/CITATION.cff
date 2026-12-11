@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "引用本软件时，请注明所用版本。"
+title: "QLF Stage 2 牙面红色荧光测量"
+type: software
+version: 0.1.0
+license: AGPL-3.0-only
+date-released: 2026-12-11
+authors:
+  - name: "QLF Stage 2 项目"
