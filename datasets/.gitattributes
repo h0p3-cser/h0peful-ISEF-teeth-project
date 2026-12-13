@@ -1,0 +1,4 @@
+*.csv -text diff whitespace=cr-at-eol
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf

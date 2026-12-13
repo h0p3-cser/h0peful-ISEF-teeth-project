@@ -65,6 +65,9 @@ def prepare_data(workspace, catalog, out, weights=None):
         (data / 'catalog').mkdir()
         for name in ('images.csv','pairs.csv'):
             shutil.copyfile(catalog / name, data / 'catalog' / name)
+        reviewed = catalog / 'research_pairs.csv'
+        if reviewed.is_file():
+            shutil.copyfile(reviewed, data / 'catalog' / reviewed.name)
         if weights:
             (data / 'weights').mkdir()
             shutil.copyfile(weights, data / 'weights' / 'resnet18-f37072fd.pth')

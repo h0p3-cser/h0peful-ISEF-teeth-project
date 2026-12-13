@@ -199,7 +199,7 @@ def cover(keys, counts):
     font = FONT
     fig = plt.figure(figsize=(13.4, 8.4), facecolor="white")
     fig.text(.065, .90, "牙冠 QLF 荧光损失图册", fontsize=30, fontproperties=font, color="#122e37")
-    fig.text(.069, .833, "同牙同角度以 S0 为基线  ·  S1 为 24 / 35 小时  ·  S2 为 72 小时",
+    fig.text(.069, .833, "同牙同角度以 S0 为基线  ·  S1 为较轻脱矿（24小时左右）  ·  S2 为 72 小时",
              fontsize=15, fontproperties=font, color="#274a55")
     n1, n2 = (sum(row[i] > 0 for row in counts) for i in range(2))
     teeth = sorted({tooth for tooth, _ in keys})

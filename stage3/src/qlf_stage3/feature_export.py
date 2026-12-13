@@ -29,6 +29,7 @@ def identity(row, rgb_index):
             raise FileNotFoundError(DATA / path)
     return dict(sample_id=photo.stem, tooth_id=row["tooth_id"], source_tooth_id=row["source_tooth_id"],
                 state_id=row["state_id"], label=LABEL[row["state_id"]], dose_hours=row["dose_hours"],
+                duration_label=row.get("duration_label", ""),
                 batch_id=row["batch_id"], angle_id=row["angle_id"], repeat_rank=row["repeat_rank"],
                 qlf_path=photo.as_posix(), rgb_path=row["rgb_path"], rgb_raw_path=raw_rgb.as_posix(),
                 s0_reference_path=row["s0_image_path"], crown_mask_path=row["crown_semantic_mask_path"])

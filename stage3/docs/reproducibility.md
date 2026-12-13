@@ -17,20 +17,20 @@ Linux 可先用 `python -m pip install --index-url https://download.pytorch.org/
 
 ## 完整流程和分步续跑
 
-公开演示先运行 `qlf-stage3 demo-data --out data/demo`。九牙研究使用完整授权数据包。以下命令从配准与掩膜、原图、采集事件开始运行，统一生成两种白光输入的测量、模型、报告和推理文件。公开演示可将 `data/study` 换为 `data/demo`，验收时省略 `--reference-study`。
+公开演示先运行 `qlf-stage3 demo-data --out data/demo`。九牙研究使用[公开数据包](../../datasets/README.md)，解压到 `stage3/data/`，权重单独下载。以下命令从配准与掩膜、原图、采集事件开始运行，统一生成两种白光输入的测量、模型、报告和推理文件。公开演示可将 `data/current` 换为 `data/demo`，验收时省略 `--reference-study`。
 
 ```sh
-qlf-stage3 check-data --data data/study
-qlf-stage3 endpoint --data data/study --out runs/endpoint-study --seeds 42 123 2024
+qlf-stage3 check-data --data data/current
+qlf-stage3 endpoint --data data/current --out runs/endpoint-study --seeds 42 123 2024
 qlf-stage3 verify --run runs/endpoint-study --reference-study
 ```
 
 也可依次运行下面三步。已经得到完整的逐图表、数值损失图和导出核验文件时，可从相应步骤继续。
 
 ```sh
-qlf-stage3 measure --data data/study --out runs/measurements
-qlf-stage3 export --data data/study --measurements runs/measurements
-qlf-stage3 stability --data data/study --features runs/measurements/training-features-255-thr30.csv --out runs/gray-rgb-seeds --seeds 42 123 2024
+qlf-stage3 measure --data data/current --out runs/measurements
+qlf-stage3 export --data data/current --measurements runs/measurements
+qlf-stage3 stability --data data/current --features runs/measurements/training-features-255-thr30.csv --out runs/gray-rgb-seeds --seeds 42 123 2024
 qlf-stage3 verify --run runs/gray-rgb-seeds --reference-study
 ```
 
@@ -60,7 +60,7 @@ qlf-stage3 verify --run runs/endpoint-study/stability --reference-study
 
 两台电脑各自完成同一批数据的运行后，可将两份输出置于同一台电脑，运行 `qlf-stage3 compare runs/first runs/second --atol 0.000001`。程序逐分支、逐种子核对折划分、采集组和单帧预测阶段，并报告三类概率的最大绝对差。
 
-旧版灰度单种子分析沿用 `qlf-stage3 run --data data/study --out runs/legacy-gray`，结果位于 `evaluation/`。原有的 `train`、`verify` 和两份旧版结果间的 `compare` 也可使用。[历史灰度基准](../src/qlf_stage3/config/study-reference.json)
+旧版灰度单种子分析沿用 `qlf-stage3 run --data data/current --out runs/legacy-gray`，结果位于 `evaluation/`。原有的 `train`、`verify` 和两份旧版结果间的 `compare` 也可使用。[历史灰度基准](../src/qlf_stage3/config/study-reference.json)
 
 ## 给新采集组预测
 

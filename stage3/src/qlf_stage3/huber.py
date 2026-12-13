@@ -130,6 +130,7 @@ def compare_case(sample, groups, legacy, index, held, table, configs, scratch):
         stage = entries[j]["state_id"]
         row = {k: sample[k] for k in ("sample", "tooth_id", "angle_id", "repeat_rank", "s0_path")}
         row.update(stage=stage, dose_hours=entries[j]["dose_hours"], target_path=entries[j]["path"],
+                   duration_label=entries[j].get("duration_label", ""),
                    root_tiles=len(tiles), root_tile_size=TILE, slope=slope, intercept=intercept,
                    root_s0_median_min=low, root_s0_median_max=high,
                    raw_mae=raw_mae, huber_mae=huber_mae if np.isfinite(huber_mae) else "",
@@ -182,7 +183,8 @@ def main():
         for results, root_patches in outputs:
             for row, (base, current), loss, fractions in results:
                 stage = row["stage"]
-                title = f'{row["sample"]}  |  S0 → {stage}（{row["dose_hours"]} h）'
+                duration = row.get("duration_label") or f'{row["dose_hours"]} h'
+                title = f'{row["sample"]}  |  S0 → {stage}（{duration}）'
                 render(dest / f'{row["sample"]}_{stage}.png', title, base, current, loss, THRESHOLDS, fractions,
                        headings=(f"{stage} 预测健康基线 · G", f"{stage} 实测 · G"),
                        subtitle=f'牙根 Huber   ·   {row["root_tiles"]} 个小块   ·   牙冠外推 {row["extrapolated_pct"]:.1f}%')

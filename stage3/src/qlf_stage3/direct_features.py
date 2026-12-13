@@ -112,6 +112,7 @@ def exif_status(a,b):
 def metadata(row):
     return dict(**{k:row[k] for k in ("tooth_id","state_id","class_id","dose_hours","batch_id",
                                       "angle_id","repeat_rank","capture_datetime")},
+                duration_label=row.get("duration_label", ""),
                 image_path=row.get("physical_path", row["path"]),body_mask_path=row["mask_path"],
                 is_duplicate=int(row["is_duplicate"]),duplicate_of=row["duplicate_of"])
 
@@ -208,6 +209,7 @@ def group_records(rows, legacy, index, held, rgb_paths, crown_config, reviewed):
         _,status,stats = measure_pair(fa,fb)
         adjacent.append(dict(tooth_id=a["tooth_id"],angle_id=a["angle_id"],repeat_rank=rank,
                              from_dose_hours=a["dose_hours"],to_dose_hours=b["dose_hours"],
+                             from_duration_label=a.get("duration_label",""),to_duration_label=b.get("duration_label",""),
                              from_image_path=a["path"],to_image_path=b["path"],s0_registration_anchor=anchor_path,
                              from_source_tooth_id=a.get("source_tooth_id", a["tooth_id"]),
                              to_source_tooth_id=b.get("source_tooth_id", b["tooth_id"]),

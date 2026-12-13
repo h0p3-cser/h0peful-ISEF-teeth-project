@@ -72,7 +72,8 @@ def process_group(rows, legacy, binary, suspect, *, state="S2", label_dir=Path("
         save_mask(SEM/path,label)
         count = np.bincount(label.ravel(),minlength=4)
         rec = dict(path=r["path"],label_path=path.as_posix(),tooth=r["tooth_id"],angle=r["angle_id"],
-                   modality=r["modality"],dose=int(r["dose_hours"]),state=state,rank=int(r["repeat_rank"]),
+                   modality=r["modality"],dose=int(r["dose_hours"]) if r["dose_hours"] else None,
+                   duration_label=r.get("duration_label", ""),state=state,rank=int(r["repeat_rank"]),
                    s0_anchor=a["path"],source=meta["source"],status=status,quality=quality,
                    background_pixels=int(count[0]),tooth_pixels=int(count[1]),dark_pixels=int(count[2]),
                    uncertain_pixels=int(count[3]),ignored_pixels=0,

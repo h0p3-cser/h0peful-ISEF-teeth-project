@@ -82,6 +82,7 @@ def init_record(row, anchor, table):
     ref = table[physical]
     return dict(tooth_id=row["tooth_id"], state_id=row["state_id"], angle_id=row["angle_id"],
                 repeat_rank=row["repeat_rank"], dose_hours=row["dose_hours"],
+                duration_label=row.get("duration_label", ""),
                 source_tooth_id=ref["source_tooth_id"], is_duplicate=int(row["is_duplicate"]),
                 image_path=physical, s0_path=image_path(anchor),
                 annotation_path=(Path(OUT_IMAGES) / row["state_id"] / row["tooth_id"] / row["angle_id"] /

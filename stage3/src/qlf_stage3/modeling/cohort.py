@@ -114,7 +114,8 @@ def build_cohort(c):
             ensure(path.stem.rsplit('_', 1)[-1] == image_id and meta['modality'] == mod.upper() and
                    meta['state_id'] == row['state_id'] and meta['angle_id'] == row['angle_id'] and
                    meta['session_id'] == row['session_id'] and
-                   row['tooth_id'] in (meta['tooth_id'], meta['previous_formal_tooth_id']),
+                   (row['tooth_id'] == meta['research_tooth_id'] if meta.get('research_tooth_id')
+                    else row['tooth_id'] in (meta['tooth_id'], meta['previous_formal_tooth_id'])),
                    f'Conflicting capture metadata for {image_id}')
             geometries.add(meta['geometry_version'])
             event = meta['capture_event_id']

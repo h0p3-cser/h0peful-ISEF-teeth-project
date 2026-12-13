@@ -197,7 +197,7 @@ def report(root):
           f"[训练审计]({b}/seed_{s}/fit_audit.csv)"] for b in BRANCHES for s in seeds])
     max_p = summary.max_group_probability_difference.max()
     lines = ["# 终点三灰度与原图 RGB 的三种子结果","",
-        ("本报告使用授权研究数据。" if study else "本报告使用程序生成的合成数据，分数仅用于验证软件。"),
+        ("本报告使用授权研究数据。S1 为较轻脱矿（24小时左右）。" if study else "本报告使用程序生成的合成数据，分数仅用于验证软件。"),
         f"共 {plan['paired_frames']} 对图像、{plan['groups']} 个采集组、{len(plan['teeth'])} 颗牙。灰度和 RGB 两个分支各以种子 {seed_text} 独立运行。每次重新读取同一批白光原图，在九个留一牙折分别拟合 M1、M2、M3，合计 162 次折内分类器拟合。",
         "", "## 三个种子的折外结果","",overall,"",
         f"表中得分为先按牙计算、再对九颗牙等权平均的三类 Macro-F1。比较了每个模型各组的 S0、S1、S2 三项概率。三个种子间最大的组概率绝对差为 {max_p:.8g}，同一分支模型中单个模型最多有 {int(summary.groups_disagreeing.max())}/{plan['groups']} 个组改变预测阶段。逐帧追溯预测的最大概率差为 {summary.max_frame_probability_difference.max():.8g}。",
@@ -226,13 +226,13 @@ def report(root):
     if identity_check is not None:
         mismatches,holdout = identity_check
         lines += ["## T004 和 T005 的牙号复核","",
-            f"这两颗牙的 S0、S1 中有 {mismatches.frames.sum()} 对、{mismatches.groups.sum()} 个组，在既有配对表和现行目录中对应相反牙号。主分析保留既有配对和九折划分。另用首个种子 {seeds[0]} 的冻结特征，把两颗牙的全部阶段同时留出，七颗其他牙重新拟合 PCA、标准化和三类分类头。两种牙号下，测试牙的任何照片都不会进入这项复核的训练集。下表只比较这两颗牙的同一批测试组。","",
+            f"T004、T005 已调换并复核。S0、S1 中有 {mismatches.frames.sum()} 对、{mismatches.groups.sum()} 个采集组使用了复核后的牙号映射。主分析按研究牙号分为九折。补充分析用种子 {seeds[0]} 的冻结特征，同时留出这两颗牙的全部阶段，以其余七颗牙重新拟合 PCA、标准化和分类头。下表只比较这两颗牙的同一批测试组。","",
             md_table(["分支","模型","原九折中这两牙的判对组数","两牙同时留出的判对组数","同时留出时 S1 判对"],
                 [[NAMES[r.branch],r.model,f"{r.separate_holdouts_correct}/{r.test_groups}",
                   f"{r.joint_holdout_correct}/{r.test_groups}",f"{r.joint_s1_correct}/{r.s1_groups}"]
                  for r in holdout.itertuples()]),"",
             "[两份清单的牙号对应](joint_tooth_holdout/catalog_labels.csv) · [同时留出的逐组概率](joint_tooth_holdout/predictions.csv)",""]
-    dataset_example = "data/study" if study else "data/demo"
+    dataset_example = "data/current" if study else "data/demo"
     lines += ["## 预测与复现","",
         f"使用首个预设种子 {seeds[0]} 在全部 {plan['groups']} 组上另行拟合了两份新样本推理模型。上表所有分数均来自折外预测。",
         "[灰度推理模型](models/gray.joblib) · [RGB 推理模型](models/rgb.joblib) · [模型校验值](models/index.json)","",

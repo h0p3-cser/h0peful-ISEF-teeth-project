@@ -1,5 +1,9 @@
 # 数据、配对与特征
 
+## 公开数据
+
+从 [数据发布页](../../datasets/README.md) 下载终点三 ZIP，解压后使用 `data/current/`。读取 `catalog/research_pairs.csv` 的 `tooth_id` 关联各阶段。T004 和 T005 已调换并复核。S1 的 315 对图像统一标为“24小时左右，较轻脱矿”，读取 `duration_label` 和 `stage_label`。精确时长字段留空，旧目录名称仅用于定位文件。
+
 ## 两种输入
 
 `demo-data` 使用固定种子 7582 生成九颗合成牙，每颗一个视角、三个阶段、每阶段两次连拍。它生成 QLF 图、三通道彩色白光、解剖形状掩膜、已知的恒等配准及拍摄事件。灰度和 RGB 分支读取相同文件。合成图案用于软件复现。
@@ -22,7 +26,7 @@ qlf-stage3 prepare-data --workspace path/to/reviewed-workspace --catalog path/to
 | `weights/resnet18-f37072fd.pth` | 可选的离线 ImageNet V1 权重 |
 | `files.sha256` | `prepare-data` 为复制的数据包生成的逐文件校验清单 |
 
-原始照片路径沿用审核表，按 `workspace/Data/` 解析。训练清单中的 `rgb_resolved` 和 `qlf_resolved` 按数据包根目录解析。同一磁盘上的运行记录使用相对路径，跨磁盘迁移的覆盖参数见复现手册。研究数据包约 694 MiB，内含离线权重。接收原数据请联系数据持有者。代码仓库与公开构建不包含该数据包。
+原始照片路径沿用审核表，按 `workspace/Data/` 解析。训练清单中的 `rgb_resolved` 和 `qlf_resolved` 按数据包根目录解析。同一磁盘上的运行记录使用相对路径，跨磁盘迁移的覆盖参数见复现手册。公开包附有 `reference/` 目录，包含 873 行特征和 945 行质控记录。离线模型权重可自行指定。
 
 ## 逐帧测量
 

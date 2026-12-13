@@ -49,7 +49,7 @@ def load_index(semantic, cases):
                     continue
                 index[path] = dict(raw_path=path, tooth_id=meta["tooth"], angle_id=meta["angle"],
                                    state_id=meta["state"], modality=meta["modality"],
-                                   dose_hours=meta["dose"], semantic=meta)
+                                   dose_hours=meta["dose"], duration_label=meta.get("duration_label", ""), semantic=meta)
     missing = selected - index.keys()
     if missing:
         raise ValueError(f"Missing selected QLF paths in the semantic index: {sorted(missing)}")
@@ -168,6 +168,7 @@ def render(case, index, data, semantic, masks, out):
     for i in range(3):
         fit_stats.append(dict(
             tooth_id=tooth, angle_id=angle, state_id=f"S{i}", dose_hours=frames[i]["dose_hours"],
+            duration_label=frames[i].get("duration_label", ""),
             source_path=frames[i]["raw_path"], exposure_s=aligned[i][2][0], gain_to_s0=gains[i],
             relative_ev=np.log2(gains[i]), shared_headroom_ev=np.log2(headroom), final_gain=applied[i],
             near_root_px=int(patches[0].sum()), far_root_px=int(patches[1].sum()),
@@ -192,7 +193,8 @@ def render(case, index, data, semantic, masks, out):
                 ax.contour(p[crop], levels=[.5], colors="#ffcc66", linewidths=.60)
             ax.set_axis_off()
             if row == 0:
-                ax.set_title(f'S{i} · {frames[i]["dose_hours"]} h', fontsize=12)
+                duration = frames[i].get("duration_label") or f'{frames[i]["dose_hours"]} h'
+                ax.set_title(f'S{i} · {duration}', fontsize=12)
                 label = f"原图 · 留出牙根 G {held_raw[i]:.1f}"
             else:
                 label = f"已校正 · 留出牙根 G {held_corrected[i]:.1f} · {np.log2(applied[i]):+.2f} EV"

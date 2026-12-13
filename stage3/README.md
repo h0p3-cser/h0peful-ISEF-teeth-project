@@ -32,11 +32,11 @@ qlf-stage3 verify --run runs/demo
 
 ## 复现九牙研究
 
-采集数据持有者将完整授权数据包放入 `data/study/`，其中包括审核配对、掩膜、配准文件和可选离线权重。也可把命令中的路径换为其他位置。公开源码附合成数据生成器。[授权输入的制作和布局](docs/data.md)
+将[公开数据包](https://github.com/h0p3-cser/h0peful-ISEF-teeth-project/releases/download/datasets-v1.0.0/stage3-bovine-rgb-qlf-v1.0.zip)解压到 `stage3/data/`，在 `stage3/` 下执行以下命令。九牙正式数据包含 945 对照片、审核掩膜、配准记录和四特征表。模型权重单独获取。[下载校验与数据许可](../datasets/README.md) · [研究清单和特征表](../datasets/stage3/) · [文件布局](docs/data.md)
 
 ```sh
-qlf-stage3 check-data --data data/study
-qlf-stage3 endpoint --data data/study --out runs/endpoint-study --seeds 42 123 2024
+qlf-stage3 check-data --data data/current
+qlf-stage3 endpoint --data data/current --out runs/endpoint-study --seeds 42 123 2024
 qlf-stage3 verify --run runs/endpoint-study --reference-study
 ```
 
@@ -74,10 +74,10 @@ qlf-stage3 predict --model runs/demo/stability/models/rgb.joblib --data data/dem
 | `docs/`、`examples/` | 使用手册、数据字典、研究结果和示例输入 |
 | `experiments/` | 历史白光校色先导与数据维护工具。[实验索引](experiments/README.md) |
 | `tests/`、`.github/workflows/` | 单元测试与 Windows、Linux 的安装包端到端检查 |
-| `data/`、`runs/` | 使用者本地的输入和运行输出，单独传递授权数据 |
+| `data/`、`runs/` | 本地解压的研究输入和运行输出 |
 
 历史灰度复现命令 `run`、逐步 `measure`、`export`、`train` 和白光校色先导仍可按需调用。已有核验过的 CSV 可从 `stability` 接着训练。[命令说明](docs/reproducibility.md) · [贡献指南](CONTRIBUTING.md) · [引用信息](CITATION.cff) · [AGPL-3.0 许可证](LICENSE) · [上游来源及数据、权重说明](NOTICE.md)
 
 ## English quick start
 
-With Python 3.11, install the source distribution using `python -m pip install .`. Run the three public demo commands above to generate paired synthetic images, train both white-light branches, and replay the held-out predictions. To reproduce the published nine-tooth comparison, supply the authorized study dataset and use `verify --reference-study`. Each final inference bundle predicts S0, S1 and S2 probabilities for an acquisition group.
+With Python 3.11, install the source distribution using `python -m pip install .`. Run the three public demo commands above to generate paired synthetic images, train both white-light branches, and replay the held-out predictions. To reproduce the published nine-tooth comparison, download the [public dataset](../datasets/README.md) and use `verify --reference-study`. Each final inference bundle predicts S0, S1 and S2 probabilities for an acquisition group.

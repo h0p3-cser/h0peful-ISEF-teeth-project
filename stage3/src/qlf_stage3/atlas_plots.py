@@ -31,7 +31,7 @@ def draw_view(tooth, angle, photos, losses, detail):
              fontsize=13, fontproperties=FONT)
     photos_grid = fig.add_gridspec(1, 3, left=.055, right=.945, top=.825, bottom=.554, wspace=.10)
     for spec, image, loss, label in zip(photos_grid, photos, (True, *losses),
-                                       ("S0  /  0 h", "S1  /  24 或 35 h", "S2  /  72 h"),
+                                       ("S0  /  0 h", "S1  /  较轻脱矿（24小时左右）", "S2  /  72 h"),
                                    strict=True):
         ax = fig.add_subplot(spec)
         ax.set_axis_off()

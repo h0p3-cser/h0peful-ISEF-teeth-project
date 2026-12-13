@@ -18,10 +18,10 @@ python -m qlf_stage2 demo-v2 --out runs/demo-v2
 
 ## 复跑四人初版
 
-拿到授权的复现数据目录后，在项目根目录运行下列命令。路径可改为实际数据目录。
+将[公开数据包](https://github.com/h0p3-cser/h0peful-ISEF-teeth-project/releases/download/datasets-v1.0.0/stage2-plaque-qlf-v1.0.zip)解压到 `stage2/data/`。在 `stage2/` 下运行下列命令。公开版包含 244 张去标识化口腔图像、180 张牙弓掩膜和 86 个人工标注观察区的 516 张逐帧掩膜。[逐帧数据与统计复算](../datasets/stage2/) · [数据许可与下载校验](../datasets/README.md)
 
 ```sh
-python -m qlf_stage2 v2-study --study studies/v0.1.0-initial.json --data-root data/v2-initial-0.1.0 --out runs/v0.1.0-replay --verify
+python -m qlf_stage2 v2-study --study data/stage2-public/study.json --data-root data/stage2-public --out runs/v0.1.0-replay --verify
 ```
 
 `--verify` 核验输入快照并主动与 37 张参考 CSV 比对。输出目录包含合并主表、逐人汇总、逐帧读数、空间叠加图和运行记录。[复现手册](docs/reproducibility.md)

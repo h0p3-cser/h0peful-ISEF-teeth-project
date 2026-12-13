@@ -1,0 +1,2 @@
+c751c995ec733dccf2874345c3b81e2e17d001e07e46348b38a037fb6d9f1ac9  stage2-plaque-qlf-v1.0.zip
+aa965999979e3310876e82d4ae4c784fbfcd2f105e86ae013b3d2193449c3b40  stage3-bovine-rgb-qlf-v1.0.zip
